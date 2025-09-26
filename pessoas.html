@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lista de Presença</title>
+  <style>
+  form {
+    margin-top: 30px;
+    background-color: #fff0f5;
+    padding: 100px;
+    border-radius: 20px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.15);
+    width: 90%;
+    max-width: 1000px;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+
+    /* Moldura decorativa */
+    border: 3px dashed lightpink;
+    outline: 2px solid hotpink;
+    outline-offset: 5px;
+  }
+    label {
+      font-weight: bold;
+      color: #555;
+      text-align: left;
+    }
+
+    input {
+      padding: 12px;
+      border: 1px solid #ddd;
+      border-radius: 10px;
+      font-size: 16px;
+    }
+    body {
+  font-family: Arial, sans-serif;
+  background-color: #ffe6f0;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  /* Moldura geral */
+  border: 6px solid hotpink;   /* linha de tracinhos */
+  padding: 40px;                /* espaço entre moldura e conteúdo */
+  margin: 0;                    /* tira espaço padrão da página */
+  min-height: 100vh;            /* ocupa a tela toda */
+  box-sizing: border-box;
+}
+
+    h1 {
+  background-color: #fff0f5;
+  padding: 15px 30px;
+  border-radius: 15px;
+  color: #444;
+  text-align: center;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+
+  /* Moldura enfeitada */
+  border: 2px dotted hotpink;
+}
+
+
+    button {
+      margin: 20px 0;
+      padding: 12px 20px;
+      background-color: lightpink;
+      border: 1px solid hotpink;
+      border-radius: 12px;
+      cursor: pointer;
+      font-size: 16px;
+      font-weight: bold;
+      transition: 0.3s;
+    }
+
+    button:hover {
+      background-color: #ffb6c1;
+    }
+
+  table {
+    width: 90%;
+    max-width: 800px;
+    border-collapse: collapse;
+    margin-top: 10px;
+    background-color: white;
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.15);
+
+    /* Moldura especial */
+    border: 4px double pink;
+  }
+    th, td {
+      padding: 12px;
+      border: 1px solid #f3d1dc;
+      text-align: center;
+    }
+
+    th {
+      background-color: lightpink;
+      font-weight: bold;
+    }
+
+    td {
+      background-color: #fffafc;
+    }
+     /* TOASTS */
+     #toast-container {
+      position: fixed;
+      top: 20px;
+      right: 20px;
+      z-index: 9999;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .toast {
+      padding: 12px 20px;
+      border-radius: 8px;
+      color: #fff;
+      font-size: 15px;
+      font-weight: 500;
+      box-shadow: 0 4px 6px rgba(0,0,0,0.2);
+      opacity: 0;
+      transform: translateX(100%);
+      animation: slideIn 0.4s forwards, fadeOut 0.5s 2.5s forwards;
+    }
+
+    .toast.sucesso { background: #28a745; }
+    .toast.erro { background: #dc3545; }
+
+    @keyframes slideIn {
+      to { opacity: 1; transform: translateX(0); }
+    }
+
+    @keyframes fadeOut {
+      to { opacity: 0; transform: translateX(100%); }
+    }
+  </style>
+</head>
+<body>
+  <div id="toast-container"></div>
+    <form id="form-cliente">
+        <label for="nome_completo">Nome:</label>
+        <input type="text" id="nome_completo" required>
+    
+        <label for="turma">Turma:</label>
+        <input type="text" id="turma" required>
+    
+        <button type="submit">Registrar Entrada</button>
+      </form>
+  <h1>Lista de Entradas</h1>
+  <table>
+    <thead>
+      <tr>
+        <th>Nome</th>
+        <th>Turma</th>
+        <th>Data</th>
+        <th>Hora</th>
+        <th>Ações</th>
+      </tr>
+    </thead>
+    <tbody id="tabela-pessoas"></tbody>
+  </table>
+
+  <script>
+    // Carrega lista de pessoas
+    let lista = JSON.parse(localStorage.getItem("pessoas")) || [];
+    const tabela = document.getElementById("tabela-pessoas");
+    function mostrarToast(mensagem, tipo = "sucesso") {
+      const container = document.getElementById("toast-container");
+    
+      const toast = document.createElement("div");
+      toast.className = `toast ${tipo}`;
+      toast.textContent = mensagem;
+    
+      container.appendChild(toast);
+    
+      setTimeout(() => {
+        toast.remove();
+      }, 3000);
+  }
+    //Envia pessoas
+    document.getElementById("form-cliente").addEventListener("submit", async function(e) {
+      e.preventDefault();
+
+    
+      const nome = document.getElementById("nome_completo").value;
+      const turma = document.getElementById("turma").value;
+      const dados = {
+        nome_completo:nome,
+        turma: turma
+      }
+      try {
+        const resposta = await fetch(
+            "http://127.0.0.1:3000/entrar", {
+                method: "POST",
+                headers: { "Content-Type": "application/json"},
+                body: JSON.stringify(dados)
+            }
+        );
+        if (!resposta.ok) {
+            throw new Error("Erro na API");
+        }
+        mostrarToast("Cliente cadastrado com sucesso!", "sucesso"); // ✅
+    } catch (error){
+        mostrarToast("Erro ao cadastrar" + error, "erro"); // ✅
+    }
+
+
+
+      // Pega data e hora atual
+      const agora = new Date();
+      const data = agora.toLocaleDateString("pt-BR");
+      const hora = agora.toLocaleTimeString("pt-BR");
+
+      // Cria objeto com os dados
+      const pessoa = { nome, turma, data, hora };
+
+      // Pega lista existente ou cria nova
+      lista.push(pessoa);
+
+      // Salva de volta no LocalStorage
+      localStorage.setItem("pessoas", JSON.stringify(lista));
+
+      // Limpa formulário
+      document.getElementById("form-cliente").reset();
+      renderTabela();
+
+      // Vai para a página de lista
+      //window.location.href = "pessoas.html";
+    });
+
+    
+    // mostra pesoas
+    // Função para renderizar a tabela
+    function renderTabela() {
+        tabela.innerHTML = ""; // limpa tabela antes de recriar
+        console.log(lista);
+        lista.forEach((pessoa, index) => {
+          const linha = document.createElement("tr");
+
+          linha.innerHTML = `
+              <td>${pessoa.nome}</td>
+              <td>${pessoa.turma}</td>
+              <td>${pessoa.data}</td>
+              <td>${pessoa.hora}</td>
+              <td><button onclick="RegistrarSaida(${index})">➜</button></td>
+          `;
+
+          tabela.appendChild(linha);
+        });
+    }
+  
+    // Função para excluir pessoa pelo índice
+    async function RegistrarSaida(index) {
+      
+      const nome = lista[index].nome
+      const turma = lista[index].turma
+      const dados = {
+        nome_completo:nome,
+        turma: turma
+      }
+      try {
+        const resposta = await fetch(
+            "http://127.0.0.1:3000/sair", {
+                method: "POST",
+                headers: { "Content-Type": "application/json"},
+                body: JSON.stringify(dados)
+            }
+        );
+        if (!resposta.ok) {
+            throw new Error("Erro na API");
+        }
+        mostrarToast("Saída registrada com sucesso!", "sucesso"); // ✅
+        lista.splice(index, 1); // remove do array
+        localStorage.setItem("pessoas", JSON.stringify(lista)); // salva atualizado
+        renderTabela(); // redesenha a tabela
+      } catch (error){
+        mostrarToast("Erro ao registrar saída" + error, "erro"); // ✅
+     }
+    }
+
+    // Renderiza tabela na primeira vez
+    renderTabela();
+  </script>
+</body>
+</html>
