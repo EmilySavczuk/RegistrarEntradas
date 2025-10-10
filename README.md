@@ -40,6 +40,6 @@ npm i cors (Faz poder acessar a api pelo navegador)
         );
 
 
-4.Criar um novo DataBase no + Adicionar senha "escola" se for linux, qindons não previsa. 
+4.Iniciar api com node index.js
 
-5.
+5. Abrir o site
