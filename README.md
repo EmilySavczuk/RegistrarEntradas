@@ -24,13 +24,13 @@ npm i cors (Faz poder acessar a api pelo navegador)
 
 3.Instalar MYSQL no computador (Database no Vscod), e executar os códigos SQL abaixo:
 
-    Dentro do banco de dados (127.0.0.1):
+    - Dentro do banco de dados (127.0.0.1):
     
-    - CREATE DATABASE entrada_controle DEFAULT CHARACTER SET = 'utf8mb4';
+    CREATE DATABASE entrada_controle DEFAULT CHARACTER SET = 'utf8mb4';
     
-    Entrar no banco de dados "entrada_controle":
+    - Entrar no banco de dados "entrada_controle":
     
-    - CREATE TABLE visitantes
+    CREATE TABLE visitantes
         (
          id INT PRIMARY KEY AUTO_INCREMENT,  
          nome_completo VARCHAR(255) NOT NULL, 
