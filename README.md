@@ -12,5 +12,24 @@ Banco de Dados: Utilização de banco de dados para armazenar as informações.
 MySQL: Utilizado para criar e gerenciar as tabelas que contêm as informações.
 
 # Execução do projeto
-1. Intalar um banco de dados MySQL no computador, executar os código SQL abaixo:
-    - CREATE DATABASE entrada_controle
+1.Colocar todos os arquivos de código salvos no github no vscod.
+2.Instalar bibliotecas no terminal  
+npm init (inicia a API)
+npm i express (biblioteca do express)
+npm i mysql2 (Importa biblioteca do mysql)
+npm i cors (Faz poder acessar a api pelo navegador)
+3.Instalar MYSQL no computador (Database no Vscod), e executar os códigos SQL abaixo:
+    Dentro do banco de dados (127.0.0.1):
+    - CREATE DATABASE entrada_controle DEFAULT CHARACTER SET = 'utf8mb4';
+    Entrar no banco de dados "entrada_controle":
+    - CREATE TABLE visitantes
+        (
+         id INT PRIMARY KEY AUTO_INCREMENT,  
+         nome_completo VARCHAR(255) NOT NULL, 
+         turma VARCHAR(100) NOT NULL,  
+         data_criacao TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+         tipo VARCHAR(100)
+        );
+
+4.Criar um novo DataBase no + Adicionar senha "escola" se for linux, qindons não previsa. 
+5.
